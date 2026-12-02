@@ -22,9 +22,6 @@
       --accent-2: #6d28d9;
       --text-main: #ffffff;
       --text-muted: #a699c4;
-      --ok: #22c55e;
-      --warn: #f59e0b;
-      --err: #ef4444;
     }
 
     body {
@@ -37,7 +34,6 @@
       display: none !important;
     }
 
-    /* شاشة الدخول */
     .auth-wrapper {
       min-height: 100vh;
       display: flex;
@@ -96,12 +92,7 @@
       border-radius: 16px;
       font-weight: 800;
       font-size: 1.05rem;
-      transition: transform 0.15s ease, box-shadow 0.2s ease;
       box-shadow: 0 10px 28px rgba(109, 40, 217, 0.4);
-    }
-
-    .discord-btn:hover {
-      transform: translateY(-2px);
     }
 
     .divider {
@@ -118,10 +109,6 @@
       cursor: pointer;
     }
 
-    .link-btn:hover {
-      color: #fff;
-    }
-
     .code-box {
       margin-top: 10px;
       background: var(--bg-soft);
@@ -136,7 +123,6 @@
       word-break: break-all;
     }
 
-    /* واجهة المنصة بعد الدخول */
     .app-shell {
       display: flex;
       min-height: 100vh;
@@ -200,10 +186,7 @@
       font-size: 0.94rem;
       font-weight: 700;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      transition: background 0.15s ease, border-color 0.15s ease;
+      margin-bottom: 4px;
     }
 
     .nav-btn:hover {
@@ -307,7 +290,7 @@
       margin-top: 14px;
     }
 
-    input, textarea, select {
+    input, select {
       width: 100%;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.14);
@@ -315,6 +298,11 @@
       padding: 11px 13px;
       border-radius: 12px;
       font-size: 0.92rem;
+    }
+
+    select option {
+      background: #130b22;
+      color: #fff;
     }
 
     .action-btn {
@@ -332,6 +320,21 @@
       margin-top: 10px;
       font-size: 0.9rem;
       font-weight: 700;
+    }
+
+    .records-list {
+      margin-top: 18px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .record-item {
+      background: var(--bg-soft);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      line-height: 1.6;
     }
 
     .drawer-backdrop {
@@ -371,7 +374,6 @@
 </head>
 <body>
 
-  <!-- 1. واجهة الدخول الأولية -->
   <div class="auth-wrapper" id="loginScreen">
     <div class="auth-card">
       <div class="badge">Respect Master • إدارة السيرفر عبر Discord</div>
@@ -390,7 +392,6 @@
     </div>
   </div>
 
-  <!-- 2. واجهة المنصة والأقسام حسب صلاحيات الجلسة -->
   <div class="app-shell hidden" id="appShell">
     <div class="drawer-backdrop" id="drawerBackdrop"></div>
 
@@ -471,6 +472,70 @@
 
     drawerBackdrop.addEventListener('click', closeDrawer);
 
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function loadBansList() {
+      const container = document.getElementById('bansList');
+      if (!container) return;
+      container.innerHTML = '<div class="muted">جاري تحميل الباندات...</div>';
+      try {
+        const res = await fetch('/api/bans');
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          container.innerHTML = `<div class="muted">${escapeHtml(data.error || 'تعذر جلب الباندات.')}</div>`;
+          return;
+        }
+        const bans = data.bans || [];
+        if (!bans.length) {
+          container.innerHTML = '<div class="muted">لا توجد باندات مسجلة حتى الآن.</div>';
+          return;
+        }
+        container.innerHTML = bans.map((b) => `
+          <div class="record-item">
+            <strong>العضو:</strong> ${escapeHtml(b.target_username)} (${escapeHtml(b.target_discord_id)})<br>
+            <strong>السبب:</strong> ${escapeHtml(b.reason)}<br>
+            <strong>الدليل:</strong> ${escapeHtml(b.evidence_url)}<br>
+            <span class="muted">بواسطة: ${escapeHtml(b.issued_by_username)}</span>
+          </div>
+        `).join('');
+      } catch (e) {
+        container.innerHTML = `<div class="muted">خطأ في الاتصال: ${escapeHtml(e.message)}</div>`;
+      }
+    }
+
+    async function loadRolesList() {
+      const container = document.getElementById('rolesList');
+      if (!container) return;
+      container.innerHTML = '<div class="muted">جاري تحميل الرتب المربوطة...</div>';
+      try {
+        const res = await fetch('/api/owner/roles');
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          container.innerHTML = `<div class="muted">${escapeHtml(data.error || 'تعذر جلب الرتب.')}</div>`;
+          return;
+        }
+        const roles = data.roles || [];
+        if (!roles.length) {
+          container.innerHTML = '<div class="muted">لا توجد رتب مربوطة بعد.</div>';
+          return;
+        }
+        container.innerHTML = roles.map((r) => `
+          <div class="record-item">
+            <strong>${escapeHtml(r.role_label)}</strong> — Role ID: <code>${escapeHtml(r.role_id)}</code><br>
+            <span class="muted">المستوى: ${escapeHtml(r.permission_level)}</span>
+          </div>
+        `).join('');
+      } catch (e) {
+        container.innerHTML = `<div class="muted">خطأ في الاتصال: ${escapeHtml(e.message)}</div>`;
+      }
+    }
+
     function buildSections(perms = {}) {
       const level = perms.level || 'MEMBER';
       const sections = [
@@ -478,7 +543,7 @@
           id: 'overview',
           label: 'الحضور والنقاط والتقارير',
           render: () => `
-            <div class="panel-title">لوحة العمل — ${level}</div>
+            <div class="panel-title">لوحة العمل — ${escapeHtml(level)}</div>
             <p class="muted">
               عرض الحضور والانصراف، النقاط والإنجازات، والتقارير الخاصة بحسابك.
               ${perms.canCreateMemberServiceReport ? '<br>• لديك صلاحية إنشاء تقرير خدمة عضو.' : ''}
@@ -505,7 +570,8 @@
               });
               const data = await res.json();
               fb.style.color = data.ok ? '#22c55e' : '#ef4444';
-              fb.textContent = data.ok ? 'تم إرسال طلب TX بنجاح.' : (data.error || 'تعذر الإرسال.');
+              fb.textContent = data.ok ? 'تم إرسال طلب TX وحفظه بنجاح.' : (data.error || 'تعذر الإرسال.');
+              if (data.ok) document.getElementById('txPayloadInput').value = '';
             });
           },
         },
@@ -537,8 +603,10 @@
             </div>
             <button class="action-btn" id="issueBanBtn">اعتماد باند موثق</button>
             <div class="feedback" id="banFeedback"></div>
+            <div class="records-list" id="bansList"></div>
           `,
-          afterRender: () => {
+          afterRender: async () => {
+            await loadBansList();
             document.getElementById('issueBanBtn')?.addEventListener('click', async () => {
               const fb = document.getElementById('banFeedback');
               const res = await fetch('/api/bans', {
@@ -553,7 +621,16 @@
               });
               const data = await res.json();
               fb.style.color = data.ok ? '#22c55e' : '#ef4444';
-              fb.textContent = data.ok ? 'تم اعتماد الباند وتسجيله.' : (data.error || 'فشل اعتماد الباند.');
+              fb.textContent = data.ok
+                ? 'تم اعتماد الباند وحفظه في قاعدة البيانات.'
+                : (data.error || data.details || 'فشل اعتماد الباند.');
+              if (data.ok) {
+                document.getElementById('banUser').value = '';
+                document.getElementById('banDiscordId').value = '';
+                document.getElementById('banReason').value = '';
+                document.getElementById('banEvidence').value = '';
+                await loadBansList();
+              }
             });
           },
         });
@@ -565,7 +642,7 @@
           label: 'لوحة المؤسسين',
           render: () => `
             <div class="panel-title">لوحة المؤسسين (Owner / Co-Owner)</div>
-            <p class="muted">إدارة ربط الرتب عبر Role ID، مراجعة طلبات TX، توزيع المهام، والاطلاع على السجل الإداري.</p>
+            <p class="muted">إدارة ربط الرتب عبر Role ID وعرض الرتب المحفوظة.</p>
             <div class="form-row">
               <input id="roleIdInput" placeholder="Discord Role ID" />
               <input id="roleLabelInput" placeholder="اسم الرتبة التوضيحي" />
@@ -582,8 +659,10 @@
             </div>
             <button class="action-btn" id="saveRoleBtn">حفظ ربط الرتبة</button>
             <div class="feedback" id="roleFeedback"></div>
+            <div class="records-list" id="rolesList"></div>
           `,
-          afterRender: () => {
+          afterRender: async () => {
+            await loadRolesList();
             document.getElementById('saveRoleBtn')?.addEventListener('click', async () => {
               const fb = document.getElementById('roleFeedback');
               const res = await fetch('/api/owner/roles', {
@@ -597,7 +676,14 @@
               });
               const data = await res.json();
               fb.style.color = data.ok ? '#22c55e' : '#ef4444';
-              fb.textContent = data.ok ? 'تم حفظ ربط الرتبة.' : (data.error || 'تعذر حفظ الربط.');
+              fb.textContent = data.ok
+                ? 'تم حفظ ربط الرتبة في قاعدة البيانات.'
+                : (data.error || data.details || 'تعذر حفظ الربط.');
+              if (data.ok) {
+                document.getElementById('roleIdInput').value = '';
+                document.getElementById('roleLabelInput').value = '';
+                await loadRolesList();
+              }
             });
           },
         });
@@ -633,12 +719,12 @@
         btn.type = 'button';
         btn.className = `nav-btn ${idx === 0 ? 'active' : ''}`;
         btn.textContent = sec.label;
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', async () => {
           document.querySelectorAll('.nav-btn').forEach((b) => b.classList.remove('active'));
           btn.classList.add('active');
           document.getElementById('topSectionTitle').textContent = sec.label;
           sectionContent.innerHTML = sec.render();
-          if (sec.afterRender) sec.afterRender();
+          if (sec.afterRender) await sec.afterRender();
           closeDrawer();
         });
         dynamicNav.appendChild(btn);

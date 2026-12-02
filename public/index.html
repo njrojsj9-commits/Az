@@ -1,560 +1,672 @@
 <!DOCTYPE html>
-
 <html lang="ar" dir="rtl">
-
 <head>
-
-<meta charset="UTF-8" />
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-<title>تسجيل الدخول إلى المنصة</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-
-<style>
-
-{
-box-sizing: border-box;
-
-margin: 0;
-
-padding: 0;
-
-font-family: 'Cairo', sans-serif;
-
-}
-
-
-
-body {
-
-min-height: 100vh;
-
-background-color: #0b0614;
-
-display: flex;
-
-align-items: center;
-
-justify-content: center;
-
-padding: 20px;
-
-color: #ffffff;
-
-}
-
-
-
-.login-card {
-
-width: 100%;
-
-max-width: 520px;
-
-background: linear-gradient(180deg, #160c28 0%, #10081e 100%);
-
-border: 1px solid rgba(157, 78, 221, 0.22);
-
-border-radius: 24px;
-
-padding: 36px 32px;
-
-box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-
-}
-
-
-
-.top-badge {
-
-display: flex;
-
-align-items: center;
-
-gap: 8px;
-
-color: #c7b8ea;
-
-font-size: 0.95rem;
-
-font-weight: 600;
-
-margin-bottom: 14px;
-
-}
-
-
-
-.top-badge svg {
-
-width: 20px;
-
-height: 20px;
-
-stroke: #b589ff;
-
-flex-shrink: 0;
-
-}
-
-
-
-.card-title {
-
-font-size: 2rem;
-
-font-weight: 800;
-
-color: #ffffff;
-
-margin-bottom: 14px;
-
-line-height: 1.3;
-
-}
-
-
-
-.card-desc {
-
-font-size: 1.05rem;
-
-color: #a99ec2;
-
-line-height: 1.7;
-
-margin-bottom: 30px;
-
-}
-
-
-
-.discord-btn {
-
-width: 100%;
-
-display: flex;
-
-align-items: center;
-
-justify-content: center;
-
-gap: 10px;
-
-background: linear-gradient(90deg, #7c2ae8 0%, #9b30ff 100%);
-
-color: #ffffff;
-
-text-decoration: none;
-
-font-size: 1.1rem;
-
-font-weight: 700;
-
-padding: 16px 24px;
-
-border-radius: 16px;
-
-border: none;
-
-cursor: pointer;
-
-transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
-
-box-shadow: 0 8px 25px rgba(138, 43, 226, 0.35);
-
-}
-
-
-
-.discord-btn:hover {
-
-transform: translateY(-2px);
-
-box-shadow: 0 12px 30px rgba(138, 43, 226, 0.5);
-
-}
-
-
-
-.discord-btn svg {
-
-width: 22px;
-
-height: 22px;
-
-stroke: #ffffff;
-
-}
-
-
-
-.divider {
-
-height: 1px;
-
-background: rgba(255, 255, 255, 0.08);
-
-margin: 28px 0 18px;
-
-}
-
-
-
-.redirect-toggle {
-
-display: inline-block;
-
-background: none;
-
-border: none;
-
-color: #9e93b8;
-
-font-size: 0.92rem;
-
-cursor: pointer;
-
-transition: color 0.2s;
-
-}
-
-
-
-.redirect-toggle:hover {
-
-color: #ffffff;
-
-}
-
-
-
-.redirect-box {
-
-margin-top: 12px;
-
-background: rgba(255, 255, 255, 0.04);
-
-border: 1px solid rgba(255, 255, 255, 0.08);
-
-border-radius: 12px;
-
-padding: 12px 14px;
-
-font-family: monospace;
-
-font-size: 0.85rem;
-
-color: #c8b6ff;
-
-direction: ltr;
-
-text-align: left;
-
-word-break: break-all;
-
-}
-
-
-
-.user-box {
-
-display: flex;
-
-align-items: center;
-
-gap: 14px;
-
-background: rgba(255, 255, 255, 0.04);
-
-border: 1px solid rgba(157, 78, 221, 0.25);
-
-border-radius: 16px;
-
-padding: 16px;
-
-margin-bottom: 20px;
-
-}
-
-
-
-.avatar {
-
-width: 56px;
-
-height: 56px;
-
-border-radius: 50%;
-
-object-fit: cover;
-
-background: #251542;
-
-flex-shrink: 0;
-
-}
-
-
-
-.user-meta h2 {
-
-font-size: 1.2rem;
-
-font-weight: 700;
-
-margin-bottom: 4px;
-
-}
-
-
-
-.user-meta p {
-
-font-size: 0.9rem;
-
-color: #b8abd6;
-
-}
-
-
-
-.logout-btn {
-
-width: 100%;
-
-background: rgba(255, 255, 255, 0.08);
-
-color: #ffffff;
-
-border: 1px solid rgba(255, 255, 255, 0.14);
-
-padding: 12px 18px;
-
-border-radius: 14px;
-
-font-size: 0.98rem;
-
-font-weight: 700;
-
-cursor: pointer;
-
-}
-
-
-
-.logout-btn:hover {
-
-background: rgba(255, 255, 255, 0.14);
-
-}
-
-
-
-.hidden {
-
-display: none;
-
-}
-
-</style>
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Respect Master — البوابة الإدارية</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    :root {
+      --bg-main: #090511;
+      --bg-card: #130b22;
+      --bg-soft: rgba(255, 255, 255, 0.04);
+      --border-soft: rgba(168, 85, 247, 0.22);
+      --accent: #8b5cf6;
+      --accent-2: #6d28d9;
+      --text-main: #ffffff;
+      --text-muted: #a699c4;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #1b0d36 0%, var(--bg-main) 60%);
+      color: var(--text-main);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* شاشة الدخول */
+    .auth-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 520px;
+      background: linear-gradient(180deg, #180d2e 0%, #10081f 100%);
+      border: 1px solid var(--border-soft);
+      border-radius: 24px;
+      padding: 36px 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(139, 92, 246, 0.14);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      color: #d8c7ff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .auth-title {
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .auth-desc {
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 24px;
+      font-size: 0.98rem;
+    }
+
+    .discord-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(90deg, var(--accent-2), var(--accent));
+      color: #fff;
+      text-decoration: none;
+      padding: 15px 22px;
+      border-radius: 16px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 10px 28px rgba(109, 40, 217, 0.4);
+    }
+
+    .discord-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.08);
+      margin: 24px 0 16px;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .link-btn:hover {
+      color: #fff;
+    }
+
+    .code-box {
+      margin-top: 10px;
+      background: var(--bg-soft);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: monospace;
+      font-size: 0.82rem;
+      color: #cbb7ff;
+      direction: ltr;
+      text-align: left;
+      word-break: break-all;
+    }
+
+    /* واجهة المنصة بعد الدخول */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 280px;
+      background: #10081f;
+      border-left: 1px solid var(--border-soft);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      padding: 8px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .user-mini {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-soft);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 12px;
+      border-radius: 16px;
+    }
+
+    .avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #281649;
+      flex-shrink: 0;
+    }
+
+    .nav-group-title {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding: 6px 10px 2px;
+      font-weight: 700;
+    }
+
+    .nav-btn {
+      width: 100%;
+      text-align: right;
+      background: transparent;
+      border: 1px solid transparent;
+      color: #e5dcff;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(139, 92, 246, 0.12);
+    }
+
+    .nav-btn.active {
+      background: rgba(139, 92, 246, 0.22);
+      border-color: rgba(168, 85, 247, 0.45);
+      color: #fff;
+    }
+
+    .main-area {
+      flex: 1;
+      min-width: 0;
+      padding: 24px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      padding: 14px 18px;
+      border-radius: 18px;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--bg-soft);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .logout-btn {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fecaca;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .stat-label {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+    }
+
+    .stat-val {
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .panel-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .panel-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.7;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
+      padding: 11px 13px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+    }
+
+    .action-btn {
+      margin-top: 12px;
+      background: linear-gradient(90deg, var(--accent-2), var(--accent));
+      border: none;
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .feedback {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 40;
+    }
+
+    @media (max-width: 900px) {
+      .menu-toggle {
+        display: inline-block;
+      }
+
+      .sidebar {
+        position: fixed;
+        right: -290px;
+        top: 0;
+        z-index: 50;
+        transition: right 0.22s ease;
+      }
+
+      .sidebar.open {
+        right: 0;
+      }
+
+      .drawer-backdrop.open {
+        display: block;
+      }
+
+      .main-area {
+        padding: 16px;
+      }
+    }
+  </style>
 </head>
-
 <body>
 
-
-
-<!-- بطاقة تسجيل الدخول -->
-
-<div class="login-card" id="loginCard">
-
-<div class="top-badge">
-
-<svg fill="none" viewBox="0 0 24 24" stroke-width="2">
-
-<path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
-
-</svg>
-
-<span>بوابة الدخول المؤمّنة عبر Discord</span>
-
-</div>
-
-
-
-<h1 class="card-title">تسجيل الدخول إلى المنصة</h1>
-
-<p class="card-desc">
-
-سجّل الدخول بحسابك في Discord لجلب عضويتك وجميع رتبك داخل السيرفر.
-
-</p>
-
-
-
-<a href="/api/auth/discord/login" class="discord-btn">
-
-<span>تسجيل الدخول باستخدام Discord</span>
-
-<svg fill="none" viewBox="0 0 24 24" stroke-width="2">
-
-<path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
-
-</svg>
-
-</a>
-
-
-
-<div class="divider"></div>
-
-
-
-<button type="button" class="redirect-toggle" id="toggleBtn">
-
-إظهار رابط Redirect URI لـ Discord
-
-</button>
-
-
-
-<div class="redirect-box hidden" id="redirectBox"></div>
-
-</div>
-
-
-
-<!-- بطاقة الحساب بعد تسجيل الدخول -->
-
-<div class="login-card hidden" id="profileCard">
-
-<div class="top-badge">
-
-<span>تم تسجيل الدخول بنجاح</span>
-
-</div>
-
-
-
-<div class="user-box">
-
-<img id="userAvatar" class="avatar" src="" alt="Avatar" />
-
-<div class="user-meta">
-
-<h2 id="userName">مستخدم</h2>
-
-<p id="userLevel">المستوى: MEMBER • النقاط: 0</p>
-
-</div>
-
-</div>
-
-
-
-<button type="button" class="logout-btn" id="logoutBtn">تسجيل الخروج</button>
-
-</div>
-
-
-
-<script>
-
-const toggleBtn = document.getElementById('toggleBtn');
-
-const redirectBox = document.getElementById('redirectBox');
-
-const loginCard = document.getElementById('loginCard');
-
-const profileCard = document.getElementById('profileCard');
-
-const logoutBtn = document.getElementById('logoutBtn');
-
-
-
-const redirectUri = `${window.location.origin}/api/auth/discord/callback`;
-
-redirectBox.textContent = redirectUri;
-
-
-
-toggleBtn.addEventListener('click', () => {
-
-const isHidden = redirectBox.classList.toggle('hidden');
-
-toggleBtn.textContent = isHidden
-
-? 'إظهار رابط Redirect URI لـ Discord'
-
-: 'إخفاء رابط Redirect URI لـ Discord';
-
-});
-
-
-
-async function checkSession() {
-
-try {
-
-const res = await fetch('/api/me');
-
-if (!res.ok) return;
-
-const data = await res.json();
-
-if (!data.ok || !data.user) return;
-
-
-
-document.getElementById('userName').textContent = data.user.username;
-
-document.getElementById('userLevel').textContent =
-
-`المستوى: ${data.permissions?.level || 'MEMBER'} • النقاط: ${data.user.points ?? 0}`;
-
-
-
-if (data.user.avatar_url) {
-
-document.getElementById('userAvatar').src = data.user.avatar_url;
-
-} else {
-
-document.getElementById('userAvatar').style.display = 'none';
-
-}
-
-
-
-loginCard.classList.add('hidden');
-
-profileCard.classList.remove('hidden');
-
-} catch (_) {}
-
-}
-
-
-
-logoutBtn.addEventListener('click', async () => {
-
-await fetch('/api/auth/logout', { method: 'POST' });
-
-location.reload();
-
-});
-
-
-
-checkSession();
-
-</script>
-
-
-
+  <!-- 1. واجهة الدخول الأولية -->
+  <div class="auth-wrapper" id="loginScreen">
+    <div class="auth-card">
+      <div class="badge">Respect Master • إدارة السيرفر عبر Discord</div>
+      <h1 class="auth-title">تسجيل الدخول إلى المنصة</h1>
+      <p class="auth-desc">
+        سجّل الدخول بحسابك في Discord للتحقق من عضويتك ورتبك الفعلية وفتح الأقسام والصلاحيات المخصصة لمستواك.
+      </p>
+
+      <a href="/api/auth/discord/login" class="discord-btn">
+        <span>تسجيل الدخول باستخدام Discord</span>
+      </a>
+
+      <div class="divider"></div>
+      <button type="button" class="link-btn" id="toggleRedirectBtn">إظهار رابط Redirect URI</button>
+      <div class="code-box hidden" id="redirectUriBox"></div>
+    </div>
+  </div>
+
+  <!-- 2. واجهة المنصة والأقسام حسب صلاحيات الجلسة -->
+  <div class="app-shell hidden" id="appShell">
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">Respect Master</div>
+
+      <div class="user-mini">
+        <img id="sideAvatar" class="avatar" src="" alt="Avatar" />
+        <div>
+          <div id="sideName" style="font-weight: 800; font-size: 0.98rem;">مستخدم</div>
+          <div id="sideRole" class="muted" style="font-size: 0.8rem;">المستوى: MEMBER</div>
+        </div>
+      </div>
+
+      <div class="nav-group-title">الأقسام المتاحة لصلاحياتك</div>
+      <div id="dynamicNav"></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <button type="button" class="menu-toggle" id="menuToggleBtn">☰</button>
+          <div>
+            <div id="topSectionTitle" style="font-weight: 800; font-size: 1.1rem;">نظرة عامة</div>
+            <div id="topStatusText" class="muted" style="font-size: 0.82rem;">جلسة مفعّلة من الخادم</div>
+          </div>
+        </div>
+        <button type="button" class="logout-btn" id="logoutBtn">تسجيل الخروج</button>
+      </header>
+
+      <section class="grid-cards">
+        <div class="stat-card">
+          <div class="stat-label">المستوى الإداري</div>
+          <div class="stat-val" id="statLevel">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">النقاط الحالية</div>
+          <div class="stat-val" id="statPoints">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">حالة الاتصال</div>
+          <div class="stat-val" id="statPresence">ONLINE</div>
+        </div>
+      </section>
+
+      <section class="panel-box" id="sectionContent"></section>
+    </main>
+  </div>
+
+  <script>
+    const loginScreen = document.getElementById('loginScreen');
+    const appShell = document.getElementById('appShell');
+    const sidebar = document.getElementById('sidebar');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+    const menuToggleBtn = document.getElementById('menuToggleBtn');
+    const dynamicNav = document.getElementById('dynamicNav');
+    const sectionContent = document.getElementById('sectionContent');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const toggleRedirectBtn = document.getElementById('toggleRedirectBtn');
+    const redirectUriBox = document.getElementById('redirectUriBox');
+
+    let currentSession = null;
+
+    redirectUriBox.textContent = `${window.location.origin}/api/auth/discord/callback`;
+    toggleRedirectBtn.addEventListener('click', () => {
+      redirectUriBox.classList.toggle('hidden');
+    });
+
+    function closeDrawer() {
+      sidebar.classList.remove('open');
+      drawerBackdrop.classList.remove('open');
+    }
+
+    menuToggleBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+      drawerBackdrop.classList.toggle('open');
+    });
+
+    drawerBackdrop.addEventListener('click', closeDrawer);
+
+    function buildSections(perms = {}) {
+      const level = perms.level || 'MEMBER';
+      const sections = [
+        {
+          id: 'overview',
+          label: 'الحضور والنقاط والتقارير',
+          render: () => `
+            <div class="panel-title">لوحة العمل — ${level}</div>
+            <p class="muted">
+              عرض الحضور والانصراف، النقاط والإنجازات، والتقارير الخاصة بحسابك.
+              ${perms.canCreateMemberServiceReport ? '<br>• لديك صلاحية إنشاء تقرير خدمة عضو.' : ''}
+              ${perms.canSubmitTx ? '<br>• لديك صلاحية تقديم طلب TX.' : ''}
+            </p>
+            ${perms.canSubmitTx ? `
+              <div class="form-row">
+                <input id="txPayloadInput" placeholder="اكتب تفاصيل طلب TX..." />
+              </div>
+              <button class="action-btn" id="submitTxBtn">تقديم طلب TX</button>
+              <div class="feedback" id="txFeedback"></div>
+            ` : ''}
+          `,
+          afterRender: () => {
+            const btn = document.getElementById('submitTxBtn');
+            if (!btn) return;
+            btn.addEventListener('click', async () => {
+              const payload = document.getElementById('txPayloadInput')?.value?.trim();
+              const fb = document.getElementById('txFeedback');
+              const res = await fetch('/api/tx', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ payload }),
+              });
+              const data = await res.json();
+              fb.style.color = data.ok ? '#22c55e' : '#ef4444';
+              fb.textContent = data.ok ? 'تم إرسال طلب TX بنجاح.' : (data.error || 'تعذر الإرسال.');
+            });
+          },
+        },
+      ];
+
+      if (level === 'HIGH_STAFF' || perms.isFounder) {
+        sections.push({
+          id: 'high-staff',
+          label: 'إدارة عليا',
+          render: () => `
+            <div class="panel-title">لوحة إدارة عليا</div>
+            <p class="muted">مراجعة التقارير والأنشطة المعتمدة للإدارة العليا مع حجب إعدادات المؤسسين الحساسة.</p>
+          `,
+        });
+      }
+
+      if (perms.canIssueBan || perms.canViewSupervisionCases || perms.isFounder) {
+        sections.push({
+          id: 'oversight',
+          label: 'الرقابة والباندات',
+          render: () => `
+            <div class="panel-title">لوحة الرقابة والقرارات</div>
+            <p class="muted">اعتماد الباندات يتطلب إرفاق رابط فيديو أو دليل إلزامي مع بيانات العضو والسبب.</p>
+            <div class="form-row">
+              <input id="banUser" placeholder="اسم العضو" />
+              <input id="banDiscordId" placeholder="Discord ID" />
+              <input id="banReason" placeholder="السبب" />
+              <input id="banEvidence" placeholder="رابط الفيديو أو الدليل (إجباري)" />
+            </div>
+            <button class="action-btn" id="issueBanBtn">اعتماد باند موثق</button>
+            <div class="feedback" id="banFeedback"></div>
+          `,
+          afterRender: () => {
+            document.getElementById('issueBanBtn')?.addEventListener('click', async () => {
+              const fb = document.getElementById('banFeedback');
+              const res = await fetch('/api/bans', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  targetUsername: document.getElementById('banUser')?.value?.trim(),
+                  targetDiscordId: document.getElementById('banDiscordId')?.value?.trim(),
+                  reason: document.getElementById('banReason')?.value?.trim(),
+                  evidenceUrl: document.getElementById('banEvidence')?.value?.trim(),
+                }),
+              });
+              const data = await res.json();
+              fb.style.color = data.ok ? '#22c55e' : '#ef4444';
+              fb.textContent = data.ok ? 'تم اعتماد الباند وتسجيله.' : (data.error || 'فشل اعتماد الباند.');
+            });
+          },
+        });
+      }
+
+      if (perms.isFounder) {
+        sections.push({
+          id: 'founder',
+          label: 'لوحة المؤسسين',
+          render: () => `
+            <div class="panel-title">لوحة المؤسسين (Owner / Co-Owner)</div>
+            <p class="muted">إدارة ربط الرتب عبر Role ID، مراجعة طلبات TX، توزيع المهام، والاطلاع على السجل الإداري.</p>
+            <div class="form-row">
+              <input id="roleIdInput" placeholder="Discord Role ID" />
+              <input id="roleLabelInput" placeholder="اسم الرتبة التوضيحي" />
+              <select id="roleLevelInput">
+                <option value="MEMBER">MEMBER</option>
+                <option value="LOWER_ADMIN">LOWER_ADMIN</option>
+                <option value="MID_ADMIN">MID_ADMIN</option>
+                <option value="UPPER_ADMIN">UPPER_ADMIN</option>
+                <option value="SUPERVISION">SUPERVISION</option>
+                <option value="BAN_ONLY">BAN_ONLY</option>
+                <option value="CO_OWNER">CO_OWNER</option>
+                <option value="OWNER">OWNER</option>
+              </select>
+            </div>
+            <button class="action-btn" id="saveRoleBtn">حفظ ربط الرتبة</button>
+            <div class="feedback" id="roleFeedback"></div>
+          `,
+          afterRender: () => {
+            document.getElementById('saveRoleBtn')?.addEventListener('click', async () => {
+              const fb = document.getElementById('roleFeedback');
+              const res = await fetch('/api/owner/roles', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  roleId: document.getElementById('roleIdInput')?.value?.trim(),
+                  roleLabel: document.getElementById('roleLabelInput')?.value?.trim(),
+                  permissionLevel: document.getElementById('roleLevelInput')?.value,
+                }),
+              });
+              const data = await res.json();
+              fb.style.color = data.ok ? '#22c55e' : '#ef4444';
+              fb.textContent = data.ok ? 'تم حفظ ربط الرتبة.' : (data.error || 'تعذر حفظ الربط.');
+            });
+          },
+        });
+      }
+
+      return sections;
+    }
+
+    function renderApp(data) {
+      currentSession = data;
+      const perms = data.permissions || {};
+      const sections = buildSections(perms);
+
+      loginScreen.classList.add('hidden');
+      appShell.classList.remove('hidden');
+
+      document.getElementById('sideName').textContent = data.user.username;
+      document.getElementById('sideRole').textContent = `المستوى: ${perms.level || 'MEMBER'}`;
+      document.getElementById('statLevel').textContent = perms.level || 'MEMBER';
+      document.getElementById('statPoints').textContent = data.user.points ?? 0;
+      document.getElementById('statPresence').textContent = data.user.presence_status || 'ONLINE';
+
+      const avatarEl = document.getElementById('sideAvatar');
+      if (data.user.avatar_url) {
+        avatarEl.src = data.user.avatar_url;
+      } else {
+        avatarEl.style.display = 'none';
+      }
+
+      dynamicNav.innerHTML = '';
+      sections.forEach((sec, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `nav-btn ${idx === 0 ? 'active' : ''}`;
+        btn.textContent = sec.label;
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.nav-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById('topSectionTitle').textContent = sec.label;
+          sectionContent.innerHTML = sec.render();
+          if (sec.afterRender) sec.afterRender();
+          closeDrawer();
+        });
+        dynamicNav.appendChild(btn);
+      });
+
+      const first = sections[0];
+      document.getElementById('topSectionTitle').textContent = first.label;
+      sectionContent.innerHTML = first.render();
+      if (first.afterRender) first.afterRender();
+    }
+
+    async function init() {
+      try {
+        const res = await fetch('/api/me');
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.ok && data.user) {
+          renderApp(data);
+        }
+      } catch (_) {}
+    }
+
+    logoutBtn.addEventListener('click', async () => {
+      await fetch('/api/auth/logout', { method: 'POST' });
+      location.reload();
+    });
+
+    init();
+  </script>
 </body>
-
 </html>
